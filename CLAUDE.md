@@ -41,7 +41,10 @@ kit/                    shared engine, reuse in every reel
   sfx.py                loads the user's brand/sfx/ sounds for bed.py
   icons/                5500 Tabler icons (MIT), offline
   fonts/                Baloo Chettan 2, Noto Sans Malayalam, Poppins, Space Grotesk, Space Mono, Caveat (OFL, offline)
-template/               a working 10 s demo reel: copy it for every new reel (./new_reel.sh <slug>)
+template/               sketch style demo reel (10 s): ./new_reel.sh <slug>
+template-ui/            clean UI style demo reel (10 s): ./new_reel.sh <slug> ui
+kit/ui.js               UI toolkit for template-ui: uiCaption (word-by-word + selection box), uiCard, uiLockPhone,
+                        uiReceipt (prints line by line), uiCursorPath, uiToggle, uiTimer (countdown pill), uiBg
 tools/render.py         stills / per-scene MP4s
 tools/host_sheet.py     kit/host_<type>.png: each host in 10 poses with the brand colours
 tools/words.py          word timings from vo.mp3 + vo.txt (no speech model): words.js, word_index.txt
@@ -55,7 +58,8 @@ reels/<date-slug>/      one folder per reel: script.txt, reel.html, bed.py, fina
 
 ## Making a new reel
 1. `./setup.sh` once per machine/session. First reel for this user: check `brand/` and ask for the reference (above).
-2. `./new_reel.sh <slug>` copies `template/` to `reels/YYYY-MM-DD-<slug>/`. Put the script in `script.txt`.
+2. `./new_reel.sh <slug> [sketch|ui]` copies `template/` or `template-ui/` to `reels/YYYY-MM-DD-<slug>/`. Pick the one
+   closer to the user's reference. Put the script in `script.txt`.
 3. Ask for the voiceover MP3 (`vo.mp3`) first. The timeline comes from its pauses:
    `ffmpeg -hide_banner -i vo.mp3 -af "silencedetect=n=-35dB:d=0.2" -f null - 2>&1 | grep -oE "silence_(start|end): [0-9.]+"`
    Map chunks to script lines; scene cuts sit on pauses. Tell the user the mapping came from pauses and offer fixes.
@@ -126,6 +130,14 @@ reels/<date-slug>/      one folder per reel: script.txt, reel.html, bed.py, fina
 - Headline from y ~430 (Noto Sans Malayalam 800), `*words*` in the accent with a `marker` box behind.
 - Scene cuts: the new scene slides up on a card edge. Use at most one more kind of transition in a reel.
 - The user may restyle header(), headline() and paper() in their own template: it is theirs to make distinctive.
+
+## UI style (template-ui, kit/ui.js; colours in `BRAND.ui`, keys in kit/ui.js `UI`)
+- Scenes alternate light / dark (`DARK[]`); props are crisp app-like UI: cards, lock-screen alerts, settings, receipts.
+- Captions build word by word in the headline spot: said words go grey, the newest is strong, `*key*` words get a
+  blue text-selection box with handles. The 0:00 hook is shown whole.
+- A running prop carries the stakes (the receipt adds a line per fact); the cursor clicks on the action word.
+- The countdown pill at the bottom holds the open loop (`TIMER`); cuts are a 0.16 s horizontal whip with motion blur.
+- `SHOW_HOST = false` hides the puppet if the user's reference has no character; then props may use the full width.
 - Instagram safe zones: header covers the top ~165 px, action buttons x > ~925 (y 1020-1815), caption y > ~1680.
 - No emoji glyphs (no emoji font), no copyrighted characters, no real brand logos.
 - Facts must be current: check the news before writing a tech claim; say "beta" when it is beta.

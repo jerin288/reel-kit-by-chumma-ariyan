@@ -61,8 +61,11 @@ tools/assemble.sh reels/2026-12-04-my-first-reel vo.mp3
 - `kit/text_motion.js`: kinetic text (typewriter, glitch, dropping words, number roll, digit stack, pills, annotations).
 - `tools/`: frame-exact rendering with headless Chrome, word timings from your voiceover without any speech model,
   a dead-air checker, an icon search, a "stranger test" for props, and audio assembly with ducking.
-- `template/`: a working 10-second demo reel to copy for every new reel: graph paper, step-dot progress, chip readout,
-  marker-highlighted headline, slide-up scene cuts. All colours from `brand/brand.js` → `theme`.
+- Two starting styles, each a working 10-second demo reel (`./new_reel.sh <slug> [sketch|ui]`):
+  - `ui` (`template-ui/`, `kit/ui.js`): clean app UI on alternating light/dark scenes, word-by-word captions with a
+    text-selection box on the key word, a receipt that prints as the story goes, cursor clicks, a countdown pill.
+  - `sketch` (`template/`): graph paper, pencil props, step-dot progress, chip readout,
+    marker-highlighted headline, slide-up scene cuts. All colours from `brand/brand.js` → `theme`.
 - Offline fonts with Malayalam support (Baloo Chettan 2, Noto Sans Malayalam) + Poppins, Space Grotesk/Mono, Caveat.
 
 ### What you bring

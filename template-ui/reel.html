@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../kit/fonts/noto-sans-malayalam/700.css">
+<link rel="stylesheet" href="../../kit/fonts/space-grotesk/700.css">
+<link rel="stylesheet" href="../../kit/fonts/space-mono/700.css">
+<link rel="stylesheet" href="../../kit/fonts/poppins/600.css">
+<link rel="stylesheet" href="../../kit/fonts/poppins/700.css">
+<link rel="stylesheet" href="../../kit/fonts/caveat/600.css">
+<link rel="stylesheet" href="../../kit/fonts/baloo-chettan/600.css">
+<style>
+html,body{margin:0;padding:0;background:#121212;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;transform-origin:0 0}
+#k{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:2}
+#v{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.U{font-family:'Noto Sans Malayalam',sans-serif;font-weight:700}.UG{font-family:'Space Grotesk';font-weight:700}
+.UM{font-family:'Space Mono';font-weight:700}.UP{font-family:'Poppins';font-weight:600}
+.H6,.T6{font-family:'Baloo Chettan 2',sans-serif;font-weight:600}.CV{font-family:'Caveat',cursive;font-weight:600}.P{font-family:'Poppins';font-weight:700}.P6{font-family:'Poppins';font-weight:600}.M{font-family:'Space Mono';font-weight:700}
+</style></head><body>
+<div id="stage"><canvas id="k" width="1080" height="1920"></canvas><svg id="v" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg></div>
+<script src="../../brand/brand.js"></script>
+<script src="../../kit/host_shim.js"></script><script src="../../kit/host.js"></script><script src="../../kit/host_act.js"></script>
+<script src="words.js"></script><script src="../../kit/words.js"></script>
+<script>
+const lerp=(a,b,k)=>a+(b-a)*k, clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), pr=(t,a,b)=>clamp((t-a)/(b-a)), eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, back=x=>{const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)}, pop=(t,a,d=.35)=>t<a?0:back(pr(t,a,a+d));
+const sAt=(x,y,s)=>`translate(${x} ${y}) scale(${s}) translate(${-x} ${-y})`, esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+</script>
+<script src="../../kit/ui.js"></script>
+<script>const C={bg:UI.light,ink:UI.ink,coral:UI.sel,pink:'#dbe7ff',y:'#ffe45c',yl:'#fff6c2',g:UI.green,blue:UI.sel,grey:UI.mute};</script>
+<script src="../../kit/sketch.js"></script><script src="../../kit/follow.js"></script>
+<script>
+// ---------- TEMPLATE-UI (demo, no voiceover): clean app UI, alternating light / dark scenes, a receipt that prints,
+// word-by-word captions with a selection box on the *key* word. Replace timings with wt(i) once you have words.js.
+const T_END=10, SHOW_HOST=true;                              // SHOW_HOST=false: no puppet, props may use the full width
+const CUT=[0,2.4,6,T_END];
+const DARK=[true,false,true];                                // scene background
+const HOOK=[0,2.4,['നിങ്ങളുടെ ഫോണിൽ','*പൈസ* പോകുന്നുണ്ടോ?']];
+const PH=[[2.4,6,['എല്ലാ മാസവും *₹399,*','ഒരു ഓട്ടോപേ']],[6,T_END,['ഒരു ടാപ്പിൽ *നിർത്താം*']]];
+window.PH=PH;
+const TIMER='പരിഹാരം · അവസാനം';                              // the open loop in the countdown pill
+
+// ---------- scenes (props in x 60-600 while the host is shown)
+function s0(lt,t){ // frame 0: lock screen already full of debit alerts, one more lands every ~0.5 s
+  const N=[[-1,UI.red,'AutoPay','₹399 debited'],[-.5,'#f59e0b','Bank','A/c XX21 debited ₹399'],[.3,UI.red,'AutoPay','₹399 debited'],
+           [.8,'#8b5cf6','OTT plan','Renewed for ₹399'],[1.3,'#f59e0b','Bank','Balance low'],[1.8,UI.red,'AutoPay','Next: ₹399 on 4 Jan']];
+  return uiLockPhone(110,780,1.12,t,N);}
+function s1(lt,t){ // the receipt prints a whole year of ₹399
+  const a=CUT[1], rows=[[a+.2,'JAN · AUTOPAY','₹399'],[a+.6,'FEB · AUTOPAY','₹399'],[a+1,'MAR · AUTOPAY','₹399'],[a+1.4,'APR … DEC','₹3,591'],[a+2.1,'ONE YEAR','₹4,788',UI.red]];
+  let o=uiReceipt(100,760,480,t,'MONTHLY BILL',rows,{fs:30,lh:58});
+  if(t>=a+2.4) o+=`<g transform="${sAt(470,1180,pop(t,a+2.4,.35))} rotate(-8 470 1180)"><rect x="360" y="1140" width="220" height="80" rx="10" fill="none" stroke="${UI.red}" stroke-width="6"/><text class="UG" x="470" y="1194" text-anchor="middle" font-size="40" fill="${UI.red}">₹4,788</text></g>`;
+  return o;}
+function s2(lt,t){ // settings card: the cursor switches AutoPay off
+  const a=CUT[2], click=a+.8, off=t>=click;
+  let o=uiCard(90,820,500,420,{dark:true,k:pr(t,a,a+.3)});
+  if(t>=a+.15){ o+=`<text class="UP" x="130" y="890" font-size="34" fill="${UI.inkD}">AutoPay</text><text class="UP" x="130" y="930" font-size="24" fill="${UI.muteD}">UPI · mandates</text>`;
+    o+=`<line x1="130" y1="965" x2="550" y2="965" stroke="${UI.lineD}" stroke-width="2"/>`;
+    o+=`<rect x="130" y="995" width="64" height="64" rx="16" fill="#8b5cf6"/><text class="UP" x="214" y="1025" font-size="28" fill="${UI.inkD}">OTT plan</text><text class="UM" x="214" y="1058" font-size="22" fill="${UI.muteD}">₹399 / month</text>`;
+    o+=uiToggle(460,1000,!off?true:false,{k:off?pr(t,click,click+.25):1});
+    if(off) o+=`<g opacity="${pr(t,click+.3,click+.5)}"><rect x="130" y="1110" width="420" height="80" rx="40" fill="${UI.green}" fill-opacity=".18"/><text class="UP" x="340" y="1162" text-anchor="middle" font-size="32" fill="${UI.green}">Cancelled</text></g>`;}
+  o+=uiCursorPath(t,[[a+.2,560,1400],[a+.7,510,1028],[a+1.6,520,1060]],[click]);
+  return o;}
+const FN=[s0,s1,s2];
+const SCENES=FN.map((f,i)=>[CUT[i],CUT[i+1],f]);
+
+const BEATS=[[0,'shock'],[.8,'point',[300,1100]],[2.4,'point',[340,1000]],[3.6,'facepalm'],[4.5,'point',[470,1180]],
+ [6,'think'],[6.4,'point',[510,1030]],[7,'thumbs2'],[8.6,'wave']];
+
+function fit(){document.getElementById('v').querySelectorAll('text[data-max]').forEach(n=>{const W=+n.dataset.max; if(n.getComputedTextLength()>W){n.setAttribute('textLength',W);n.setAttribute('lengthAdjust','spacingAndGlyphs');}});}
+function cover(){ // render(-1): title inside the centre 1080x1350
+  const t=1.6;
+  let s=uiDefs()+uiBg(true)+uiCaption(HOOK,t,{y:460,fs:96,dark:true,whole:true})+`<g transform="translate(60 -120)">${s0(t,t)}</g>`;
+  document.getElementById('v').innerHTML=s; fit();
+  const K=document.getElementById('k').getContext('2d'); K.clearRect(0,0,1080,1920); if(SHOW_HOST) kjPerform(K,0.3,BEATS,{x:870,y:1600,s:.5});
+}
+// cut: a fast horizontal whip with motion blur in the first 0.16 s of each scene (one kind of cut for the whole reel)
+const WHIP=.16;
+function render(t){
+  if(t<0) return cover();
+  const i=SCENES.findIndex(([a,e])=>t>=a&&t<e), idx=i<0?SCENES.length-1:i, lt=t-SCENES[idx][0], dark=DARK[idx];
+  const push=1+.06*pr(lt,0,SCENES[idx][1]-SCENES[idx][0]), dy=Math.sin(t*1.3)*10;
+  let st=`<g transform="translate(0 ${dy.toFixed(1)}) translate(330 1200) scale(${push.toFixed(3)}) translate(-330 -1200)">${SCENES[idx][2](lt,t)}</g>`;
+  if(idx>0&&lt<WHIP){const k=lt/WHIP; st=`<g filter="url(#uiMotion)" transform="translate(${(1-eo(k))*420} 0)">${st}</g>`;}
+  let s=uiDefs()+skDefs(t)+uiBg(dark)+st;
+  s+=t<HOOK[1]?uiCaption(HOOK,t,{y:520,fs:92,dark,whole:true}):(()=>{const e=PH.find(([a,b])=>t>=a&&t<b); return e?uiCaption(e,t,{y:430,fs:68,dark}):'';})();
+  s+=uiTimer(t,T_END,TIMER,{dark});
+  s+=`<g>${followCard(t,T_END-2.6)}</g>`;
+  document.getElementById('v').innerHTML=s; fit();
+  const K=document.getElementById('k').getContext('2d'); K.clearRect(0,0,1080,1920); if(SHOW_HOST) kjPerform(K,t,BEATS,KJ_HOME);
+}
+window.SCENES=SCENES.map(([a,e])=>[a,e]);
+window.render=render; render(1.5);
+
+// ---------- Chrome preview player (skipped when render.py drives the page)
+if(!navigator.webdriver || /[?&]player/.test(location.search)){
+  const DUR=SCENES[SCENES.length-1][1];
+  document.body.style.background="#222"; document.body.style.overflow='hidden';
+  const st=document.getElementById('stage');
+  const bar=document.createElement('div');
+  bar.style.cssText='position:fixed;left:0;right:0;bottom:0;height:64px;background:#111;display:flex;align-items:center;gap:12px;padding:0 16px;font:600 16px Poppins,sans-serif;color:#fff;z-index:9';
+  bar.innerHTML='<button id="pp" style="font:700 16px Poppins;padding:8px 18px;border-radius:20px;border:0;background:#FDC93C">▶ Play</button><input id="sc" type="range" min="0" max="'+DUR+'" step="0.01" value="0" style="flex:1"><span id="tl">0.00s</span><span style="opacity:.6">Space = play · ←/→ = 0.1s</span>';
+  document.body.appendChild(bar);
+  const au=new Audio('mix.m4a'); let playing=false, t0=0, tStart=0;
+  const fit=()=>{const s=Math.min((innerHeight-64)/1920,innerWidth/1080); st.style.transform=`translate(${(innerWidth-1080*s)/2}px,0) scale(${s})`;};
+  addEventListener('resize',fit); fit();
+  const sc=document.getElementById('sc'), tl=document.getElementById('tl'), pp=document.getElementById('pp');
+  const show=t=>{render(Math.min(t,DUR-0.001)); sc.value=t; tl.textContent=t.toFixed(2)+'s';};
+  const toggle=()=>{playing=!playing; pp.textContent=playing?'❚❚ Pause':'▶ Play';
+    if(playing){t0=+sc.value>=DUR-.05?0:+sc.value; tStart=performance.now(); au.currentTime=t0; au.play().catch(()=>{}); requestAnimationFrame(loop);} else au.pause();};
+  const loop=()=>{if(!playing) return; const t=t0+(performance.now()-tStart)/1000; if(t>=DUR){playing=false;pp.textContent='▶ Play';show(DUR-0.001);return;} show(t); requestAnimationFrame(loop);};
+  pp.onclick=toggle; sc.oninput=()=>{if(playing) toggle(); show(+sc.value);};
+  addEventListener('keydown',e=>{if(e.code=='Space'){e.preventDefault();toggle();} if(e.code=='ArrowRight'){if(playing)toggle(); show(Math.min(DUR,+sc.value+.1));} if(e.code=='ArrowLeft'){if(playing)toggle(); show(Math.max(0,+sc.value-.1));}});
+  document.fonts.ready.then(()=>{const w=setInterval(()=>{if(window.kjImgOK){clearInterval(w);show(0);}},50);});
+}
+
+</script></body></html>

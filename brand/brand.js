@@ -27,6 +27,9 @@ window.BRAND = {
     good: '#13a35b', flash: '#ece6ff', flash2: '#fff6c2',
   },
 
+  // colours for the clean UI style (template-ui), keys in kit/ui.js: light, dark, sel (selection blue), red, green...
+  ui: {},
+
   // voiceover: the kit does not call any TTS itself. Record or generate vo.mp3 with any tool you like
   // (your own voice, ElevenLabs, AI Awaaz, ...) and note here what you use, so Claude Code can follow it.
   voice: { tool: 'your TTS or your own voice', voiceName: '', notes: '' },
