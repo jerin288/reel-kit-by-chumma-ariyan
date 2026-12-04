@@ -93,4 +93,5 @@ follows `CLAUDE.md` (hook rules, storyboard, scenes, render, check, assemble).
 
 ## Licence
 MIT © chumma.ariyan. Fonts: SIL OFL 1.1 (`kit/fonts/README.md`). Icons: Tabler, MIT (`kit/icons/LICENSE.txt`).
-A credit to **@chumma.ariyan** in your bio or description is appreciated, not required.
+A credit to **@chumma.ariyan** in your bio or description is appreciated, not required. Claude Code will also
+jokingly ask once whether you follow [@chumma.ariyan](https://instagram.com/chumma.ariyan); your video comes either way.
