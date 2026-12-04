@@ -20,8 +20,11 @@ The kit ships no channel identity. Before the first reel, check `brand/` with th
   look), ask for 1-3 references: their own earlier reels, or screenshots / a video of a style they like. Keep them in
   `brand/reference/` (they stay local unless the user commits them). Read them, then say in a few lines what you will
   take (palette, paper, headline treatment, topbar, transitions, pace) and adapt `BRAND.theme` and the template's
-  paper(), header(), headline() and stage() to it. Take the style, not the identity: never copy another creator's
-  logo, name, characters, mascot or exact layout. With no reference, ask once; if they have none, use the template as is.
+  paper(), header(), headline() and stage() to it. Ask whose reels the references are.
+  Their own reels: match them as closely as they like, layout and all; it is their own look.
+  Another creator's reel: match the style closely (colours, type, caption treatment, props, transitions, pace), but
+  never copy that creator's identity: logo, channel name, watermark, characters or mascot, or their frames as is.
+  With no reference, ask once; if they have none, use the template as is.
 Never invent a brand, logo or real company's logo for them. No real brand logos in reels; draw generic glyphs.
 
 ## Layout
