@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../kit/fonts/baloo-chettan/600.css">
+<link rel="stylesheet" href="../../kit/fonts/caveat/600.css">
+<link rel="stylesheet" href="../../kit/fonts/poppins/600.css">
+<link rel="stylesheet" href="../../kit/fonts/poppins/700.css">
+<link rel="stylesheet" href="../../kit/fonts/space-mono/700.css">
+<style>
+html,body{margin:0;padding:0;background:#efede7;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;transform-origin:0 0}
+#k{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:2}
+#v{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.H6,.T6{font-family:'Baloo Chettan 2',sans-serif;font-weight:600}.CV{font-family:'Caveat',cursive;font-weight:600}
+.P{font-family:'Poppins';font-weight:700}.P6{font-family:'Poppins';font-weight:600}.M{font-family:'Space Mono';font-weight:700}
+</style></head><body>
+<div id="stage"><canvas id="k" width="1080" height="1920"></canvas><svg id="v" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg></div>
+<script src="../../brand/brand.js"></script>
+<script src="../../kit/host_shim.js"></script><script src="../../kit/host.js"></script><script src="../../kit/host_act.js"></script>
+<script src="words.js"></script><script src="../../kit/words.js"></script>
+<script>
+const C={bg:'#efede7',ink:'#1C1F3B',coral:'#FF6B5E',pink:'#ffd6da',y:'#FDC93C',yl:'#fff1c4',g:'#1f9d57',blue:'#3f6ee8',grey:'#8a8ea3'};
+const lerp=(a,b,k)=>a+(b-a)*k, clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), pr=(t,a,b)=>clamp((t-a)/(b-a)), eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, back=x=>{const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)}, pop=(t,a,d=.35)=>t<a?0:back(pr(t,a,a+d));
+const sAt=(x,y,s)=>`translate(${x} ${y}) scale(${s}) translate(${-x} ${-y})`, esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+</script>
+<script src="../../kit/sketch.js"></script>
+<script src="../../kit/icons/tabler.js"></script><script src="../../kit/props.js"></script><script src="../../kit/follow.js"></script>
+<script>
+// ---------- TEMPLATE (demo, no voiceover): a phone, a coin that leaves it, a padlock that stops it.
+// Replace the timings with wt(i) word cues once you have vo.mp3 + words.js (see CLAUDE.md, step 3).
+const T_END=10;
+const CUT=[0,2.4,6,T_END];                                   // scene cuts (seconds); put them on pauses in the VO
+const CH=['ഹുക്ക്','പ്രശ്നം','പരിഹാരം'];                        // chapter pill text, one per scene
+const RD=[['YOUR MONEY','₹ ?',C.coral],['AUTOPAY','₹399',C.coral],['FIX','LOCKED',C.g]];   // readout sticker per scene
+const HOOK=[0,2.4,['നിങ്ങളുടെ ഫോണിൽ','*പൈസ* *പോകുന്നുണ്ടോ?*']];   // frame-0 headline, shown whole at 0:00
+const PH=[[2.4,6,['എല്ലാ മാസവും *₹399*','ഒരു *ഓട്ടോപേ*']],[6,T_END,['ഒരു ടാപ്പിൽ *നിർത്താം*']]];   // *word* = coral
+window.PH=PH;
+
+// ---------- scenes: props on the left (x 60-600); keep the host's area (x 620-900) clear
+function s0(lt,t){ // frame 0 is already complete: big phone, coin on the screen, something moving
+  let o=PROPS.phone.draw(300,1250,1.38,-1,t,{w:11,screen:'#fff1c4'});
+  const b=Math.sin(t*6)*10;
+  o+=`<g transform="translate(0 ${b})">${PROPS.coin.draw(300,1230,.62,-1,t)}</g>`;
+  o+=pen('M480 1100 q30 -10 50 10',-1,.2,t,{w:6,col:C.coral})+pen('M485 1140 q40 0 60 20',-1,.2,t,{w:6,col:C.coral});
+  return o;}
+function s1(lt,t){ // the coin slides out of the phone; a calendar shows it happens every month
+  const a=CUT[1], k=eio(pr(t,a+.3,a+1.2));
+  let o=PROPS.phone.draw(220,1250,1.05,a-1,t,{w:9,screen:'#ffe3e0'});
+  o+=`<g transform="translate(${lerp(0,260,k)} ${lerp(0,-180,k)})">${PROPS.coin.draw(220,1240,.5,a-1,t)}</g>`;
+  o+=skArrow(260,1180,470,1060,a+.4,t,C.coral,8);
+  if(t>=a+1.4) o+=PROPS.calendar.draw(470,1460,.55,a+1.4,t)+skWrite(470,1600,'every month',a+1.8,t,{fs:46,anchor:'middle',col:C.coral});
+  return o;}
+function s2(lt,t){ // a padlock snaps on: stopped
+  const a=CUT[2];
+  let o=PROPS.phone.draw(220,1250,1.05,a-1,t,{w:9,screen:'#dff3e6'});
+  o+=`<g transform="${sAt(430,1150,pop(t,a+.3,.4))}">${PROPS.padlock.draw(430,1150,.8,a+.3,t)}</g>`;
+  if(t>=a+1) o+=skTick(430,1380,a+1,t,1.4);
+  return o;}
+const FN=[s0,s1,s2];
+const SCENES=FN.map((f,i)=>[CUT[i],CUT[i+1],f]);
+
+// ---------- signature (pencil): progress strokes, chapter pill with a gold-hatched number, taped readout sticker
+function header(idx,t){let s=''; const n=CUT.length-1, gap=10, sw=(1080-140-gap*(n-1))/n;
+  for(let i=0;i<n;i++){const x=70+i*(sw+gap), f=pr(t,CUT[i],CUT[i+1]);
+    s+=`<line x1="${x}" y1="200" x2="${x+sw}" y2="200" stroke="#d3cfc5" stroke-width="9" stroke-linecap="round"/>`;
+    if(f>0) s+=`<line x1="${x}" y1="200" x2="${x+sw*f}" y2="200" stroke="${i==idx?C.coral:C.ink}" stroke-width="9" stroke-linecap="round"/>`;}
+  const w=CH[idx].length*20+120;
+  s+=`<path d="M76 232 Q70 262 76 292 L${76+w} 292 Q${88+w} 262 ${76+w} 232 Z" fill="#fffdf6" stroke="${C.ink}" stroke-width="4"/>
+    <circle cx="112" cy="262" r="24" fill="url(#skY)" stroke="${C.ink}" stroke-width="4"/><text class="CV" x="112" y="276" text-anchor="middle" font-size="36" fill="${C.ink}">${idx+1}</text>
+    <text class="H6" x="148" y="274" font-size="30" fill="${C.ink}">${CH[idx]}</text>`;
+  const [k,v,c]=RD[idx], b=1+.12*(1-pr(t,CUT[idx],CUT[idx]+.3));
+  s+=`<g transform="rotate(${-4+Math.sin(t*2)*1} 900 262) translate(900 265) scale(${b}) translate(-900 -265)"><rect x="790" y="226" width="230" height="78" rx="6" fill="#fffdf6" stroke="${C.ink}" stroke-width="4"/>${skTape(866,212,74,6)}
+    <text class="M" x="810" y="256" font-size="18" fill="${C.grey}">${k}</text><text class="CV" x="810" y="292" font-size="40" fill="${c}" data-max="200">${v}</text></g>`;
+  return s;}
+function headline(t){ if(t<HOOK[1]) return ''; const e=PH.find(([a,b])=>t>=a&&t<b); if(!e) return ''; const [a,b,lines]=e;
+  const words=lines.join(' ').split(' '), per=Math.min(.22,(b-a-.4)*.5/words.length); let wi=0, out='';
+  lines.forEach((l,li)=>{out+=`<text class="H6" x="70" y="${420+li*72}" font-size="56" data-max="900">`;
+    l.split(' ').forEach((w,j,ws)=>{const m=w.match(/^\*(.+?)\*(.*)$/), o=pr(t,a+wi*per,a+wi*per+.15);
+      out+=(m?`<tspan fill="${C.coral}" fill-opacity="${o}">${esc(m[1])}</tspan><tspan fill="${C.ink}" fill-opacity="${o}">${esc(m[2])}</tspan>`:`<tspan fill="${C.ink}" fill-opacity="${o}">${esc(w)}</tspan>`)+(j<ws.length-1?' ':''); wi++;});
+    out+=`</text>`;});
+  return out+skUnder(70,560,440+(lines.length-1)*72+12,a+words.length*per+.1,t);}
+function hookText(t){ if(t>=HOOK[1]) return ''; let out=''; HOOK[2].forEach((l,li)=>{out+=`<text class="T6" x="540" y="${600+li*112}" text-anchor="middle" font-size="92" data-max="960">`+
+   l.split(' ').map(w=>{const m=w.match(/^\*(.+?)\*(.*)$/); return m?`<tspan fill="${C.coral}">${esc(m[1])}</tspan><tspan fill="${C.ink}">${esc(m[2])} </tspan>`:`<tspan fill="${C.ink}">${esc(w)} </tspan>`;}).join('')+`</text>`;});
+  return out+pen('M260 745 Q540 772 820 740',-1,.4,t,{w:10,col:C.coral});}
+
+function fit(){document.getElementById('v').querySelectorAll('text[data-max]').forEach(n=>{const W=+n.dataset.max; if(n.getComputedTextLength()>W){n.setAttribute('textLength',W);n.setAttribute('lengthAdjust','spacingAndGlyphs');}});}
+
+const BEATS=[[0,'shock'],[.8,'point',[300,1230]],[2.4,'point',[480,1060]],[3.6,'facepalm'],[4.6,'point',[470,1460]],
+ [6,'think'],[6.3,'point',[430,1150]],[7.4,'thumbs2'],[8.6,'wave']];
+
+function cover(){ // render(-1): title inside the centre 1080x1350
+  const t=1.3;
+  let s=skDefs(.5)+skPaper(C.yl,.35)+`<g filter="url(#skRough)">`;
+  s+=`<text class="T6" x="540" y="430" text-anchor="middle" font-size="92" fill="${C.ink}">${esc(HOOK[2][0])}</text><text class="T6" x="540" y="550" text-anchor="middle" font-size="96" fill="${C.coral}" data-max="960">${esc(HOOK[2][1].replace(/\*/g,''))}</text>`;
+  s+=skStage(`<g transform="translate(100 -300)">${s0(t,t)}</g>`,{cx:400,cy:950})+`</g>`;
+  document.getElementById('v').innerHTML=s; fit();
+  const K=document.getElementById('k').getContext('2d'); K.clearRect(0,0,1080,1920); kjPerform(K,0.3,BEATS,{x:870,y:1600,s:.5});
+}
+function stage(idx,lt,t){ // floating camera + slow push per scene keeps the frame alive
+  const sway=`translate(${(Math.sin(t*1.1)*26).toFixed(1)} ${(Math.cos(t*.8)*14).toFixed(1)})`;
+  const zoom=1+.1*pr(lt,0,SCENES[idx][1]-SCENES[idx][0]);
+  return `<g transform="${sway} translate(330 1250) scale(${zoom.toFixed(3)}) translate(-330 -1250)">${skStage(SCENES[idx][2](lt,t))}</g>`;}
+function render(t){
+  if(t<0) return cover();
+  const i=SCENES.findIndex(([a,e])=>t>=a&&t<e), idx=i<0?SCENES.length-1:i, lt=t-SCENES[idx][0];
+  let tint=null,tk=0;
+  if(t<HOOK[1]){tint=C.yl;tk=.3+.1*Math.sin(t*6);}
+  [[CUT[1],C.pink],[CUT[2],C.yl]].forEach(([w,c])=>{if(t>=w&&t<w+.45){tint=c;tk=.7*(1-pr(t,w,w+.45));}});
+  const top=t<HOOK[1]?770:560;
+  let s=skDefs(t)+skPaper(tint,tk)+`<g filter="url(#skRough)"><clipPath id="win"><rect x="0" y="${top}" width="1080" height="${1700-top}"/></clipPath><g clip-path="url(#win)">${stage(idx,lt,t)}${followCard(t,T_END-2.6)}</g>`+
+    header(idx,t)+headline(t)+hookText(t)+`</g>`;
+  document.getElementById('v').innerHTML=s; fit();
+  const K=document.getElementById('k').getContext('2d'); K.clearRect(0,0,1080,1920); kjPerform(K,t,BEATS,KJ_HOME);
+}
+window.SCENES=SCENES.map(([a,e])=>[a,e]);
+window.render=render; render(1.5);
+
+// ---------- Chrome preview player (skipped when render.py drives the page)
+if(!navigator.webdriver || /[?&]player/.test(location.search)){
+  const DUR=SCENES[SCENES.length-1][1];
+  document.body.style.background='#222'; document.body.style.overflow='hidden';
+  const st=document.getElementById('stage');
+  const bar=document.createElement('div');
+  bar.style.cssText='position:fixed;left:0;right:0;bottom:0;height:64px;background:#111;display:flex;align-items:center;gap:12px;padding:0 16px;font:600 16px Poppins,sans-serif;color:#fff;z-index:9';
+  bar.innerHTML='<button id="pp" style="font:700 16px Poppins;padding:8px 18px;border-radius:20px;border:0;background:#FDC93C">▶ Play</button><input id="sc" type="range" min="0" max="'+DUR+'" step="0.01" value="0" style="flex:1"><span id="tl">0.00s</span><span style="opacity:.6">Space = play · ←/→ = 0.1s</span>';
+  document.body.appendChild(bar);
+  const au=new Audio('mix.m4a'); let playing=false, t0=0, tStart=0;
+  const fit=()=>{const s=Math.min((innerHeight-64)/1920,innerWidth/1080); st.style.transform=`translate(${(innerWidth-1080*s)/2}px,0) scale(${s})`;};
+  addEventListener('resize',fit); fit();
+  const sc=document.getElementById('sc'), tl=document.getElementById('tl'), pp=document.getElementById('pp');
+  const show=t=>{render(Math.min(t,DUR-0.001)); sc.value=t; tl.textContent=t.toFixed(2)+'s';};
+  const toggle=()=>{playing=!playing; pp.textContent=playing?'❚❚ Pause':'▶ Play';
+    if(playing){t0=+sc.value>=DUR-.05?0:+sc.value; tStart=performance.now(); au.currentTime=t0; au.play().catch(()=>{}); requestAnimationFrame(loop);} else au.pause();};
+  const loop=()=>{if(!playing) return; const t=t0+(performance.now()-tStart)/1000; if(t>=DUR){playing=false;pp.textContent='▶ Play';show(DUR-0.001);return;} show(t); requestAnimationFrame(loop);};
+  pp.onclick=toggle; sc.oninput=()=>{if(playing) toggle(); show(+sc.value);};
+  addEventListener('keydown',e=>{if(e.code=='Space'){e.preventDefault();toggle();} if(e.code=='ArrowRight'){if(playing)toggle(); show(Math.min(DUR,+sc.value+.1));} if(e.code=='ArrowLeft'){if(playing)toggle(); show(Math.max(0,+sc.value-.1));}});
+  document.fonts.ready.then(()=>{const w=setInterval(()=>{if(window.kjImgOK){clearInterval(w);show(0);}},50);});
+}
+
+</script></body></html>

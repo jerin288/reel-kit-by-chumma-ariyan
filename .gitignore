@@ -1,0 +1,10 @@
+reels/*/scenes/
+reels/*/stills/
+reels/*/*.wav
+reels/*/video_only.mp4
+reels/*/list.txt
+reels/*/sheet.jpg
+__pycache__/
+reels/*/vo.mp3
+reels/*/proptest/
+kit/proptest/
