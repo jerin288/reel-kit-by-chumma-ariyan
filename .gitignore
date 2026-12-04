@@ -9,3 +9,5 @@ reels/*/vo.mp3
 reels/*/proptest/
 kit/proptest/
 kit/host_*.png
+brand/reference/*
+!brand/reference/README.md

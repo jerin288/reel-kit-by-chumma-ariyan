@@ -16,6 +16,12 @@ The kit ships no channel identity. Before the first reel, check `brand/` with th
 - Voiceover: the kit calls no TTS. The user records or generates `vo.mp3` with their own tool (their voice, ElevenLabs,
   AI Awaaz, any TTS connector available in the session). If a TTS tool is connected, use the voice named in
   `BRAND.voice`, and say which voice was used.
+- A reference for the look: the kit ships no style to copy. Before the first reel (and whenever the user wants a new
+  look), ask for 1-3 references: their own earlier reels, or screenshots / a video of a style they like. Keep them in
+  `brand/reference/` (they stay local unless the user commits them). Read them, then say in a few lines what you will
+  take (palette, paper, headline treatment, topbar, transitions, pace) and adapt `BRAND.theme` and the template's
+  paper(), header(), headline() and stage() to it. Take the style, not the identity: never copy another creator's
+  logo, name, characters, mascot or exact layout. With no reference, ask once; if they have none, use the template as is.
 Never invent a brand, logo or real company's logo for them. No real brand logos in reels; draw generic glyphs.
 
 ## Layout
@@ -48,7 +54,7 @@ reels/<date-slug>/      one folder per reel: script.txt, reel.html, bed.py, fina
 ```
 
 ## Making a new reel
-1. `./setup.sh` once per machine/session.
+1. `./setup.sh` once per machine/session. First reel for this user: check `brand/` and ask for the reference (above).
 2. `./new_reel.sh <slug>` copies `template/` to `reels/YYYY-MM-DD-<slug>/`. Put the script in `script.txt`.
 3. Ask for the voiceover MP3 (`vo.mp3`) first. The timeline comes from its pauses:
    `ffmpeg -hide_banner -i vo.mp3 -af "silencedetect=n=-35dB:d=0.2" -f null - 2>&1 | grep -oE "silence_(start|end): [0-9.]+"`

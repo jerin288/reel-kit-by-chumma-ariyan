@@ -6,15 +6,9 @@ for Instagram Reels and YouTube Shorts.
 
 Built for [@chumma.ariyan](https://instagram.com/chumma.ariyan). Free to use (MIT).
 
-![demo stills](docs/demo-stills.jpg)
-
-Demo: [docs/demo.mp4](docs/demo.mp4)
-
-**Pick your host** (`brand/brand.js` → `host.type`):
-
-| `boy` | `girl` | `robot` |
-|---|---|---|
-| ![boy](docs/host_boy.jpg) | ![girl](docs/host_girl.jpg) | ![robot](docs/host_robot.jpg) |
+**Your look, from your reference.** The kit has no fixed style to copy: Claude Code asks you for a reference (your
+own reels, or screenshots of a style you like) and builds your reel's look from it. The host is `boy`, `girl` or
+`robot` (`brand/brand.js` → `host.type`); see them with `python3 tools/host_sheet.py`.
 
 ---
 
@@ -32,6 +26,7 @@ fonts, tools) എല്ലാം ഇതിലുണ്ട്. **നിങ്ങ�
 | Sound effects (നിങ്ങളുടെ licensed files) | `brand/sfx/` |
 | Voiceover (`vo.mp3`): സ്വന്തം ശബ്ദം അല്ലെങ്കിൽ ഏതെങ്കിലും TTS | ഓരോ reel folder-ലും |
 | Script | ഓരോ reel-ന്റെ `script.txt` |
+| Reference (നിങ്ങൾക്ക് വേണ്ട style-ന്റെ reels / screenshots) | Claude Code ചോദിക്കും; `brand/reference/`-ൽ ഇടാം |
 
 ### എങ്ങനെ തുടങ്ങാം
 1. ഈ repo **Fork** ചെയ്യുക (അല്ലെങ്കിൽ "Use this template").
@@ -71,7 +66,8 @@ tools/assemble.sh reels/2026-12-04-my-first-reel vo.mp3
 - Offline fonts with Malayalam support (Baloo Chettan 2, Noto Sans Malayalam) + Poppins, Space Grotesk/Mono, Caveat.
 
 ### What you bring
-Your brand (`brand/`), your voice (`vo.mp3`), your sounds (`brand/sfx/`), your scripts. The kit contains no channel
+Your brand (`brand/`), your reference for the look (`brand/reference/`: your reels or screenshots of a style you
+like), your voice (`vo.mp3`), your sounds (`brand/sfx/`), your scripts. The kit contains no channel
 identity, no sound pack and no third-party reference material.
 
 ### Requirements
