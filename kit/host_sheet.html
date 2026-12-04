@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><title>host sheet</title>
+<!-- Preview the host characters: open kit/host_sheet.html?type=boy|girl|robot (default: the type in brand/brand.js).
+     Shows 10 poses with your brand colours. Screenshot: python3 tools/host_sheet.py -->
+<style>body{margin:0;background:#efede7}</style>
+<canvas id="k" width="2000" height="1240"></canvas>
+<script src="../brand/brand.js"></script>
+<script>
+const q = new URLSearchParams(location.search).get('type');
+if (q) { window.BRAND = window.BRAND || {}; BRAND.host = Object.assign({}, BRAND.host, { type: q, colors: {} }); }
+window.BRAND_DIR = '../brand/'; window.PH = [];
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), lerp = (a, b, k) => a + (b - a) * k;
+</script>
+<script src="host_shim.js"></script><script src="host.js"></script><script src="host_act.js"></script>
+<script>
+const POSES = ['rest', 'point', 'shock', 'think', 'wave', 'facepalm', 'thumbs2', 'mindblown', 'laugh', 'peace'];
+function draw() {
+  const K = document.getElementById('k').getContext('2d'); K.clearRect(0, 0, 2000, 1240);
+  POSES.forEach((p, i) => { const place = { x: 200 + (i % 5) * 400, y: 580 + Math.floor(i / 5) * 620, s: .55 };
+    kjPerform(K, 2, [[0, p, p === 'point' ? [place.x - 300, place.y - 400] : undefined]], place);
+    K.fillStyle = '#1C1F3B'; K.font = '28px sans-serif'; K.textAlign = 'center'; K.fillText(p, place.x, place.y + 34); });
+  window.sheetOK = true;
+}
+const w = setInterval(() => { if (window.kjImgOK) { clearInterval(w); draw(); } }, 30);
+</script>

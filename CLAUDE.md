@@ -8,8 +8,8 @@ Talk to the user in the language they write in.
 
 ## Everything personal is in `brand/` (the user provides it)
 The kit ships no channel identity. Before the first reel, check `brand/` with the user:
-- `brand/brand.js`: channel name, `handle`, follower-goal numbers (`follow`), the host's colours / glasses / logo badge
-  (`host`), and the voice tool they use (`voice`). If it still holds the example values (`@yourchannel`), ask for theirs.
+- `brand/brand.js`: channel name, `handle`, follower-goal numbers (`follow`), the host (`host.type` = boy / girl / robot,
+  colours, glasses, logo badge; preview with `python3 tools/host_sheet.py`), reel colours (`theme`), and the voice tool (`voice`). If it still holds the example values (`@yourchannel`), ask for theirs.
 - `brand/logo.png`: their logo (square). The example is a placeholder face.
 - `brand/sfx/`: their own sound effects (any .flac/.wav/.mp3/.ogg/.m4a, found by file name). The kit ships none,
   because sound packs carry licences. `template/bed.py` synthesizes its music and hits, so a reel works without them.
@@ -22,7 +22,8 @@ Never invent a brand, logo or real company's logo for them. No real brand logos 
 ```
 brand/                  the user's identity: brand.js, logo.png, sfx/
 kit/                    shared engine, reuse in every reel
-  host.js, host_act.js  the host puppet (canvas) + named poses: kjPerform(K, t, beats, place). KJ_HOME = {x:770, y:1640, s:0.6}
+  host.js, host_act.js  the host (canvas): boy / girl / robot on one rig + named poses: kjPerform(K, t, beats, place).
+                        KJ_HOME = {x:770, y:1640, s:0.6}. host_sheet.html previews the poses
   host_shim.js          helpers the puppet needs + loads brand/logo.png
   words.js              wt(i), wte(i), wtw('word', n): word start/end times from the reel's words.js
   sketch.js, props.js   pencil toolkit (pen, skWrite, skTick, skCross, skCircle, skUnder, skArrow, skTape, skStage, skIcon,
@@ -36,6 +37,7 @@ kit/                    shared engine, reuse in every reel
   fonts/                Baloo Chettan 2, Noto Sans Malayalam, Poppins, Space Grotesk, Space Mono, Caveat (OFL, offline)
 template/               a working 10 s demo reel: copy it for every new reel (./new_reel.sh <slug>)
 tools/render.py         stills / per-scene MP4s
+tools/host_sheet.py     kit/host_<type>.png: each host in 10 poses with the brand colours
 tools/words.py          word timings from vo.mp3 + vo.txt (no speech model): words.js, word_index.txt
 tools/icons.py          Tabler icon search/show/update
 tools/props.py          stranger test: renders each prop alone (anonymous p01.png...) for a fresh subagent to name
@@ -57,7 +59,8 @@ reels/<date-slug>/      one folder per reel: script.txt, reel.html, bed.py, fina
 4. Write `STORYBOARD.md` before any scene code: the reel's one visual idea, its custom props, and one line per beat
    (stressed word -> what enters or changes, what keeps moving, the host's act). Then edit `reel.html`:
    - `HOOK` = the 0:00 headline `[0, ~2, [line1, line2]]`: big, centred, shown whole on frame 0 (no typing).
-   - `PH` = headline phrases `[start, end, [line1, line2]]`; `*word*` = coral highlight. Words appear one by one.
+   - `PH` = headline phrases `[start, end, [line1, line2]]`; `*word*` = accent colour + a marker box sweeping in behind it.
+     Words appear one by one; long lines shrink to fit.
    - `CH` = chapter names, one per scene. `RD` = readout sticker `[label, value, colour]` per scene.
    - `CUT` + `FN` -> `SCENES`. Scene functions draw props on the left (x 60-600); keep the host's area (x 620-900) clear.
    - `BEATS` = the host's acting `[[time, 'pose', [targetX, targetY]?], ...]`. `point` with a target aims arm and eyes.
@@ -111,10 +114,12 @@ reels/<date-slug>/      one folder per reel: script.txt, reel.html, bed.py, fina
 - Must-read text >= 40 px (>= 28 px inside a phone screen), at most ~6 words of it besides the headline.
 - New motion in every reel: read `reels/MOTION_LOG.md` and don't repeat a signature move.
 
-## House style (the kit's defaults; change colours in `C` per reel if the user wants their own)
-- Warm paper `#f3f1ed` + faint dot grid; yellow `#fff1c4` or pink `#ffd6da` tint flashes on big moments.
-- Navy ink `#1C1F3B`, coral `#FF6B5E`, gold `#FDC93C`, green `#1f9d57`, blue `#3f6ee8`.
-- Topbar at y 200: progress strokes, chapter pill, taped readout sticker. Headline from y ~400.
+## Template look (colours from `BRAND.theme`; `C.coral` in code = the theme's main accent)
+- Graph paper (`paper` + `grid`), tint flashes (`flash`, `flash2`) on big moments.
+- Topbar at y 210: step dots joined by a progress line, chapter name, a chip readout on the right (bounces on change).
+- Headline from y ~430 (Noto Sans Malayalam 800), `*words*` in the accent with a `marker` box behind.
+- Scene cuts: the new scene slides up on a card edge. Use at most one more kind of transition in a reel.
+- The user may restyle header(), headline() and paper() in their own template: it is theirs to make distinctive.
 - Instagram safe zones: header covers the top ~165 px, action buttons x > ~925 (y 1020-1815), caption y > ~1680.
 - No emoji glyphs (no emoji font), no copyrighted characters, no real brand logos.
 - Facts must be current: check the news before writing a tech claim; say "beta" when it is beta.

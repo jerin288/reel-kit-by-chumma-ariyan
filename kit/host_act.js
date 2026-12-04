@@ -101,6 +101,7 @@ function kjMixHand(a, b, k) {
 
 // beats: [[time, pose, [targetX, targetY]?], ...] in time order
 function kjPerform(K, t, beats, place = KJ_HOME) {
+  window.__kjT = t;
   let i = 0;
   while (i + 1 < beats.length && t >= beats[i + 1][0]) i++;
   const now = beats[i];

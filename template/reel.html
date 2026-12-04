@@ -1,24 +1,30 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8">
-<link rel="stylesheet" href="../../kit/fonts/baloo-chettan/600.css">
+<link rel="stylesheet" href="../../kit/fonts/noto-sans-malayalam/700.css">
+<link rel="stylesheet" href="../../kit/fonts/noto-sans-malayalam/800.css">
 <link rel="stylesheet" href="../../kit/fonts/caveat/600.css">
+<link rel="stylesheet" href="../../kit/fonts/space-grotesk/700.css">
 <link rel="stylesheet" href="../../kit/fonts/poppins/600.css">
 <link rel="stylesheet" href="../../kit/fonts/poppins/700.css">
 <link rel="stylesheet" href="../../kit/fonts/space-mono/700.css">
 <style>
-html,body{margin:0;padding:0;background:#efede7;overflow:hidden}
+html,body{margin:0;padding:0;background:#f4f6fb;overflow:hidden}
 #stage{position:relative;width:1080px;height:1920px;transform-origin:0 0}
 #k{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:2}
 #v{position:absolute;left:0;top:0;width:1080px;height:1920px}
-.H6,.T6{font-family:'Baloo Chettan 2',sans-serif;font-weight:600}.CV{font-family:'Caveat',cursive;font-weight:600}
+.H6,.T6{font-family:'Noto Sans Malayalam',sans-serif;font-weight:800}.CV{font-family:'Caveat',cursive;font-weight:600}
 .P{font-family:'Poppins';font-weight:700}.P6{font-family:'Poppins';font-weight:600}.M{font-family:'Space Mono';font-weight:700}
+.G{font-family:'Space Grotesk';font-weight:700}
 </style></head><body>
 <div id="stage"><canvas id="k" width="1080" height="1920"></canvas><svg id="v" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg></div>
 <script src="../../brand/brand.js"></script>
 <script src="../../kit/host_shim.js"></script><script src="../../kit/host.js"></script><script src="../../kit/host_act.js"></script>
 <script src="words.js"></script><script src="../../kit/words.js"></script>
 <script>
-const C={bg:'#efede7',ink:'#1C1F3B',coral:'#FF6B5E',pink:'#ffd6da',y:'#FDC93C',yl:'#fff1c4',g:'#1f9d57',blue:'#3f6ee8',grey:'#8a8ea3'};
+// Colours come from BRAND.theme (brand/brand.js). The keys below are what the kit's props use: coral = your main accent,
+// y = marker / highlight, g = good / done, blue = second accent, pink / yl = tint flashes.
+const TH=Object.assign({paper:'#f4f6fb',grid:'#d6deef',ink:'#1b2340',accent:'#6c4cf1',accent2:'#13b5a6',marker:'#ffe45c',good:'#13a35b',flash:'#ece6ff',flash2:'#fff6c2'},(window.BRAND||{}).theme||{});
+const C={bg:TH.paper,ink:TH.ink,coral:TH.accent,pink:TH.flash,y:TH.marker,yl:TH.flash2,g:TH.good,blue:TH.accent2,grey:'#8a93ad'};
 const lerp=(a,b,k)=>a+(b-a)*k, clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), pr=(t,a,b)=>clamp((t-a)/(b-a)), eo=x=>1-Math.pow(1-x,3);
 const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, back=x=>{const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)}, pop=(t,a,d=.35)=>t<a?0:back(pr(t,a,a+d));
 const sAt=(x,y,s)=>`translate(${x} ${y}) scale(${s}) translate(${-x} ${-y})`, esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
@@ -38,51 +44,72 @@ window.PH=PH;
 
 // ---------- scenes: props on the left (x 60-600); keep the host's area (x 620-900) clear
 function s0(lt,t){ // frame 0 is already complete: big phone, coin on the screen, something moving
-  let o=PROPS.phone.draw(300,1250,1.38,-1,t,{w:11,screen:'#fff1c4'});
+  let o=PROPS.phone.draw(300,1250,1.38,-1,t,{w:11,screen:TH.flash2});
   const b=Math.sin(t*6)*10;
   o+=`<g transform="translate(0 ${b})">${PROPS.coin.draw(300,1230,.62,-1,t)}</g>`;
   o+=pen('M480 1100 q30 -10 50 10',-1,.2,t,{w:6,col:C.coral})+pen('M485 1140 q40 0 60 20',-1,.2,t,{w:6,col:C.coral});
   return o;}
 function s1(lt,t){ // the coin slides out of the phone; a calendar shows it happens every month
   const a=CUT[1], k=eio(pr(t,a+.3,a+1.2));
-  let o=PROPS.phone.draw(220,1250,1.05,a-1,t,{w:9,screen:'#ffe3e0'});
+  let o=PROPS.phone.draw(220,1250,1.05,a-1,t,{w:9,screen:TH.flash});
   o+=`<g transform="translate(${lerp(0,260,k)} ${lerp(0,-180,k)})">${PROPS.coin.draw(220,1240,.5,a-1,t)}</g>`;
   o+=skArrow(260,1180,470,1060,a+.4,t,C.coral,8);
   if(t>=a+1.4) o+=PROPS.calendar.draw(470,1460,.55,a+1.4,t)+skWrite(470,1600,'every month',a+1.8,t,{fs:46,anchor:'middle',col:C.coral});
   return o;}
 function s2(lt,t){ // a padlock snaps on: stopped
   const a=CUT[2];
-  let o=PROPS.phone.draw(220,1250,1.05,a-1,t,{w:9,screen:'#dff3e6'});
+  let o=PROPS.phone.draw(220,1250,1.05,a-1,t,{w:9,screen:'#dcf5ee'});
   o+=`<g transform="${sAt(430,1150,pop(t,a+.3,.4))}">${PROPS.padlock.draw(430,1150,.8,a+.3,t)}</g>`;
   if(t>=a+1) o+=skTick(430,1380,a+1,t,1.4);
   return o;}
 const FN=[s0,s1,s2];
 const SCENES=FN.map((f,i)=>[CUT[i],CUT[i+1],f]);
 
-// ---------- signature (pencil): progress strokes, chapter pill with a gold-hatched number, taped readout sticker
-function header(idx,t){let s=''; const n=CUT.length-1, gap=10, sw=(1080-140-gap*(n-1))/n;
-  for(let i=0;i<n;i++){const x=70+i*(sw+gap), f=pr(t,CUT[i],CUT[i+1]);
-    s+=`<line x1="${x}" y1="200" x2="${x+sw}" y2="200" stroke="#d3cfc5" stroke-width="9" stroke-linecap="round"/>`;
-    if(f>0) s+=`<line x1="${x}" y1="200" x2="${x+sw*f}" y2="200" stroke="${i==idx?C.coral:C.ink}" stroke-width="9" stroke-linecap="round"/>`;}
-  const w=CH[idx].length*20+120;
-  s+=`<path d="M76 232 Q70 262 76 292 L${76+w} 292 Q${88+w} 262 ${76+w} 232 Z" fill="#fffdf6" stroke="${C.ink}" stroke-width="4"/>
-    <circle cx="112" cy="262" r="24" fill="url(#skY)" stroke="${C.ink}" stroke-width="4"/><text class="CV" x="112" y="276" text-anchor="middle" font-size="36" fill="${C.ink}">${idx+1}</text>
-    <text class="H6" x="148" y="274" font-size="30" fill="${C.ink}">${CH[idx]}</text>`;
-  const [k,v,c]=RD[idx], b=1+.12*(1-pr(t,CUT[idx],CUT[idx]+.3));
-  s+=`<g transform="rotate(${-4+Math.sin(t*2)*1} 900 262) translate(900 265) scale(${b}) translate(-900 -265)"><rect x="790" y="226" width="230" height="78" rx="6" fill="#fffdf6" stroke="${C.ink}" stroke-width="4"/>${skTape(866,212,74,6)}
-    <text class="M" x="810" y="256" font-size="18" fill="${C.grey}">${k}</text><text class="CV" x="810" y="292" font-size="40" fill="${c}" data-max="200">${v}</text></g>`;
+// ---------- template look: graph paper, step dots + chapter, chip readout, marker-highlight headline
+function paper(tint,tk){ // cool graph paper (colours from BRAND.theme) + the kit's grain and soft light
+  let s=`<rect width="1080" height="1920" fill="${TH.paper}"/>`;
+  if(tint&&tk>0) s+=`<rect width="1080" height="1920" fill="${tint}" opacity="${tk}"/>`;
+  let g=''; for(let x=0;x<=1080;x+=60) g+=`M${x} 0V1920`; for(let y=0;y<=1920;y+=60) g+=`M0 ${y}H1080`;
+  return s+`<path d="${g}" stroke="${TH.grid}" stroke-width="3"/><rect width="1080" height="1920" fill="url(#pLight)"/><rect width="1080" height="1920" filter="url(#skGrain)" opacity=".6"/>`;}
+// measured widths for the highlight boxes (SVG text measured once per string)
+const _mw={}; function textW(str,cls,fs){const k=cls+fs+str; if(_mw[k]!=null) return _mw[k];
+  const svg=document.getElementById('v'), n=document.createElementNS('http://www.w3.org/2000/svg','text'); n.setAttribute('class',cls); n.setAttribute('font-size',fs); n.textContent=str;
+  svg.appendChild(n); const w=n.getComputedTextLength(); svg.removeChild(n); if(document.fonts.status==='loaded') _mw[k]=w; return w;}
+function header(idx,t){ // step dots joined by a line, the chapter name beside them, a chip readout on the right
+  const n=CUT.length-1; let s='';
+  const x0=86, gap=Math.min(70,320/Math.max(1,n-1));
+  s+=`<line x1="${x0}" y1="210" x2="${x0+gap*(n-1)}" y2="210" stroke="${TH.grid}" stroke-width="8" stroke-linecap="round"/>`;
+  s+=`<line x1="${x0}" y1="210" x2="${x0+gap*(idx+pr(t,CUT[idx],CUT[idx+1]))-(idx==n-1?gap*pr(t,CUT[idx],CUT[idx+1]):0)}" y2="210" stroke="${C.coral}" stroke-width="8" stroke-linecap="round"/>`;
+  for(let i=0;i<n;i++){const x=x0+i*gap, on=i<=idx, cur=i==idx, r=cur?20+3*Math.sin(t*5):14;
+    s+=`<circle cx="${x}" cy="210" r="${r}" fill="${on?C.coral:TH.paper}" stroke="${on?C.coral:TH.grid}" stroke-width="5"/>`;
+    if(cur) s+=`<text class="G" x="${x}" y="219" text-anchor="middle" font-size="24" fill="#fff">${i+1}</text>`;}
+  s+=`<text class="H6" x="${x0+gap*(n-1)+40}" y="224" font-size="34" fill="${C.ink}" data-max="330">${esc(CH[idx])}</text>`;
+  const [k,v,c]=RD[idx], b=1+.14*(1-pr(t,CUT[idx],CUT[idx]+.3)), w=250;
+  s+=`<g transform="${sAt(1010-w/2,212,b)}"><rect x="${1010-w}" y="168" width="${w}" height="88" rx="44" fill="#fff" stroke="${C.ink}" stroke-width="4"/>
+    <circle cx="${1010-w+44}" cy="212" r="26" fill="${c}"/><text class="M" x="${1010-w+44}" y="220" text-anchor="middle" font-size="22" fill="#fff">!</text>
+    <text class="M" x="${1010-w+84}" y="200" font-size="17" fill="${C.grey}">${k}</text><text class="G" x="${1010-w+84}" y="240" font-size="34" fill="${c}" data-max="150">${esc(v)}</text></g>`;
   return s;}
+// one line of text with *highlighted* words: a marker box sweeps in behind them. op(j) = word opacity, mk(j) = marker progress
+// the line shrinks to fit maxW
+function markLine(x,y,line,fs,anchor,op,mk,maxW=960){ const words=line.split(' ');
+  const parts=words.map(w=>{const m=w.match(/^\*(.+?)\*(.*)$/); return m?{t:m[1],rest:m[2],hi:true}:{t:w,rest:'',hi:false};});
+  const widths=f=>parts.map(p=>textW(p.t+p.rest,'H6',f)), sum=(ws,f)=>ws.reduce((a,b)=>a+b,0)+f*.28*(ws.length-1);
+  let ws=widths(fs), total=sum(ws,fs);
+  if(total>maxW){fs=Math.floor(fs*maxW/total); ws=widths(fs); total=sum(ws,fs);}
+  const sp=fs*.28;
+  let cx=anchor==='middle'?x-total/2:x, bg='', fg='';
+  parts.forEach((p,j)=>{const o=op(j), w=ws[j];
+    if(p.hi){const k=eo(mk(j)), hw=textW(p.t,'H6',fs); bg+=`<rect x="${cx-8}" y="${y-fs*.78}" width="${(hw+16)*k}" height="${fs*1.0}" rx="10" fill="${TH.marker}" opacity="${o}" transform="rotate(-1.5 ${cx} ${y})"/>`;}
+    fg+=`<text class="H6" x="${cx}" y="${y}" font-size="${fs}" fill="${p.hi?C.coral:C.ink}" fill-opacity="${o}">${esc(p.t)}${p.rest?`<tspan fill="${C.ink}">${esc(p.rest)}</tspan>`:''}</text>`;
+    cx+=w+sp;});
+  return bg+fg;}
 function headline(t){ if(t<HOOK[1]) return ''; const e=PH.find(([a,b])=>t>=a&&t<b); if(!e) return ''; const [a,b,lines]=e;
-  const words=lines.join(' ').split(' '), per=Math.min(.22,(b-a-.4)*.5/words.length); let wi=0, out='';
-  lines.forEach((l,li)=>{out+=`<text class="H6" x="70" y="${420+li*72}" font-size="56" data-max="900">`;
-    l.split(' ').forEach((w,j,ws)=>{const m=w.match(/^\*(.+?)\*(.*)$/), o=pr(t,a+wi*per,a+wi*per+.15);
-      out+=(m?`<tspan fill="${C.coral}" fill-opacity="${o}">${esc(m[1])}</tspan><tspan fill="${C.ink}" fill-opacity="${o}">${esc(m[2])}</tspan>`:`<tspan fill="${C.ink}" fill-opacity="${o}">${esc(w)}</tspan>`)+(j<ws.length-1?' ':''); wi++;});
-    out+=`</text>`;});
-  return out+skUnder(70,560,440+(lines.length-1)*72+12,a+words.length*per+.1,t);}
-function hookText(t){ if(t>=HOOK[1]) return ''; let out=''; HOOK[2].forEach((l,li)=>{out+=`<text class="T6" x="540" y="${600+li*112}" text-anchor="middle" font-size="92" data-max="960">`+
-   l.split(' ').map(w=>{const m=w.match(/^\*(.+?)\*(.*)$/); return m?`<tspan fill="${C.coral}">${esc(m[1])}</tspan><tspan fill="${C.ink}">${esc(m[2])} </tspan>`:`<tspan fill="${C.ink}">${esc(w)} </tspan>`;}).join('')+`</text>`;});
-  return out+pen('M260 745 Q540 772 820 740',-1,.4,t,{w:10,col:C.coral});}
-
+  const n=lines.join(' ').split(' ').length, per=Math.min(.22,(b-a-.4)*.5/n); let wi=0, out='';
+  lines.forEach((l,li)=>{const base=wi; out+=markLine(70,430+li*80,l,56,'start',j=>pr(t,a+(base+j)*per,a+(base+j)*per+.15),j=>pr(t,a+(base+j)*per+.1,a+(base+j)*per+.45),900); wi+=l.split(' ').length;});
+  return out;}
+function hookText(t){ if(t>=HOOK[1]) return ''; let out='';
+  HOOK[2].forEach((l,li)=>{out+=markLine(540,610+li*120,l,90,'middle',()=>1,()=>1);});   // whole on frame 0, marker already on
+  return out;}
 function fit(){document.getElementById('v').querySelectorAll('text[data-max]').forEach(n=>{const W=+n.dataset.max; if(n.getComputedTextLength()>W){n.setAttribute('textLength',W);n.setAttribute('lengthAdjust','spacingAndGlyphs');}});}
 
 const BEATS=[[0,'shock'],[.8,'point',[300,1230]],[2.4,'point',[480,1060]],[3.6,'facepalm'],[4.6,'point',[470,1460]],
@@ -90,25 +117,30 @@ const BEATS=[[0,'shock'],[.8,'point',[300,1230]],[2.4,'point',[480,1060]],[3.6,'
 
 function cover(){ // render(-1): title inside the centre 1080x1350
   const t=1.3;
-  let s=skDefs(.5)+skPaper(C.yl,.35)+`<g filter="url(#skRough)">`;
-  s+=`<text class="T6" x="540" y="430" text-anchor="middle" font-size="92" fill="${C.ink}">${esc(HOOK[2][0])}</text><text class="T6" x="540" y="550" text-anchor="middle" font-size="96" fill="${C.coral}" data-max="960">${esc(HOOK[2][1].replace(/\*/g,''))}</text>`;
+  let s=skDefs(.5)+paper(C.yl,.3)+`<g filter="url(#skRough)">`;
+  s+=markLine(540,440,HOOK[2][0],92,'middle',()=>1,()=>1)+markLine(540,570,HOOK[2][1],96,'middle',()=>1,()=>1);
   s+=skStage(`<g transform="translate(100 -300)">${s0(t,t)}</g>`,{cx:400,cy:950})+`</g>`;
   document.getElementById('v').innerHTML=s; fit();
   const K=document.getElementById('k').getContext('2d'); K.clearRect(0,0,1080,1920); kjPerform(K,0.3,BEATS,{x:870,y:1600,s:.5});
 }
-function stage(idx,lt,t){ // floating camera + slow push per scene keeps the frame alive
+// transition: the new scene slides up from below on a card edge (one kind of cut for the whole reel)
+const SLIDE=.38;
+function stage(idx,lt,t){
   const sway=`translate(${(Math.sin(t*1.1)*26).toFixed(1)} ${(Math.cos(t*.8)*14).toFixed(1)})`;
-  const zoom=1+.1*pr(lt,0,SCENES[idx][1]-SCENES[idx][0]);
-  return `<g transform="${sway} translate(330 1250) scale(${zoom.toFixed(3)}) translate(-330 -1250)">${skStage(SCENES[idx][2](lt,t))}</g>`;}
+  const draw=(i,l,tt)=>{const zoom=1+.1*pr(l,0,SCENES[i][1]-SCENES[i][0]); return `<g transform="${sway} translate(330 1250) scale(${zoom.toFixed(3)}) translate(-330 -1250)">${skStage(SCENES[i][2](l,tt))}</g>`;};
+  if(idx==0||lt>=SLIDE) return draw(idx,lt,t);
+  const k=eio(lt/SLIDE), [pa,pe]=SCENES[idx-1], y=lerp(1140,0,k);
+  return `<g transform="translate(0 ${-k*300})" opacity="${1-k}">${draw(idx-1,pe-pa-.001,pe-.001)}</g>`+
+    `<g transform="translate(0 ${y})"><rect x="0" y="560" width="1080" height="1300" fill="${TH.paper}"/><line x1="0" y1="560" x2="1080" y2="560" stroke="${C.coral}" stroke-width="10"/>${draw(idx,lt,t)}</g>`;}
 function render(t){
   if(t<0) return cover();
   const i=SCENES.findIndex(([a,e])=>t>=a&&t<e), idx=i<0?SCENES.length-1:i, lt=t-SCENES[idx][0];
   let tint=null,tk=0;
-  if(t<HOOK[1]){tint=C.yl;tk=.3+.1*Math.sin(t*6);}
+  if(t<HOOK[1]){tint=C.yl;tk=.35+.1*Math.sin(t*6);}
   [[CUT[1],C.pink],[CUT[2],C.yl]].forEach(([w,c])=>{if(t>=w&&t<w+.45){tint=c;tk=.7*(1-pr(t,w,w+.45));}});
-  const top=t<HOOK[1]?770:560;
-  let s=skDefs(t)+skPaper(tint,tk)+`<g filter="url(#skRough)"><clipPath id="win"><rect x="0" y="${top}" width="1080" height="${1700-top}"/></clipPath><g clip-path="url(#win)">${stage(idx,lt,t)}${followCard(t,T_END-2.6)}</g>`+
-    header(idx,t)+headline(t)+hookText(t)+`</g>`;
+  const top=t<HOOK[1]?800:560;
+  let s=skDefs(t)+paper(tint,tk)+`<g filter="url(#skRough)"><clipPath id="win"><rect x="0" y="${top}" width="1080" height="${1700-top}"/></clipPath><g clip-path="url(#win)">${stage(idx,lt,t)}${followCard(t,T_END-2.6)}</g></g>`+
+    header(idx,t)+headline(t)+hookText(t);
   document.getElementById('v').innerHTML=s; fit();
   const K=document.getElementById('k').getContext('2d'); K.clearRect(0,0,1080,1920); kjPerform(K,t,BEATS,KJ_HOME);
 }
@@ -122,7 +154,7 @@ if(!navigator.webdriver || /[?&]player/.test(location.search)){
   const st=document.getElementById('stage');
   const bar=document.createElement('div');
   bar.style.cssText='position:fixed;left:0;right:0;bottom:0;height:64px;background:#111;display:flex;align-items:center;gap:12px;padding:0 16px;font:600 16px Poppins,sans-serif;color:#fff;z-index:9';
-  bar.innerHTML='<button id="pp" style="font:700 16px Poppins;padding:8px 18px;border-radius:20px;border:0;background:#FDC93C">▶ Play</button><input id="sc" type="range" min="0" max="'+DUR+'" step="0.01" value="0" style="flex:1"><span id="tl">0.00s</span><span style="opacity:.6">Space = play · ←/→ = 0.1s</span>';
+  bar.innerHTML='<button id="pp" style="font:700 16px Poppins;padding:8px 18px;border-radius:20px;border:0;background:#ffe45c">▶ Play</button><input id="sc" type="range" min="0" max="'+DUR+'" step="0.01" value="0" style="flex:1"><span id="tl">0.00s</span><span style="opacity:.6">Space = play · ←/→ = 0.1s</span>';
   document.body.appendChild(bar);
   const au=new Audio('mix.m4a'); let playing=false, t0=0, tStart=0;
   const fit=()=>{const s=Math.min((innerHeight-64)/1920,innerWidth/1080); st.style.transform=`translate(${(innerWidth-1080*s)/2}px,0) scale(${s})`;};

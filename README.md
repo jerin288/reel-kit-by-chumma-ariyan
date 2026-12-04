@@ -10,6 +10,12 @@ Built for [@chumma.ariyan](https://instagram.com/chumma.ariyan). Free to use (MI
 
 Demo: [docs/demo.mp4](docs/demo.mp4)
 
+**Pick your host** (`brand/brand.js` → `host.type`):
+
+| `boy` | `girl` | `robot` |
+|---|---|---|
+| ![boy](docs/host_boy.jpg) | ![girl](docs/host_girl.jpg) | ![robot](docs/host_robot.jpg) |
+
 ---
 
 ## മലയാളത്തിൽ
@@ -21,7 +27,8 @@ fonts, tools) എല്ലാം ഇതിലുണ്ട്. **നിങ്ങ�
 |---|---|
 | Channel name, @handle, follower goal | `brand/brand.js` |
 | Logo (square PNG) | `brand/logo.png` |
-| Host puppet-ന്റെ colours (നിങ്ങളുടെ character) | `brand/brand.js` → `host` |
+| Host character: `boy` / `girl` / `robot` + colours | `brand/brand.js` → `host` |
+| Reel colours (paper, accent, marker) | `brand/brand.js` → `theme` |
 | Sound effects (നിങ്ങളുടെ licensed files) | `brand/sfx/` |
 | Voiceover (`vo.mp3`): സ്വന്തം ശബ്ദം അല്ലെങ്കിൽ ഏതെങ്കിലും TTS | ഓരോ reel folder-ലും |
 | Script | ഓരോ reel-ന്റെ `script.txt` |
@@ -53,12 +60,14 @@ tools/assemble.sh reels/2026-12-04-my-first-reel vo.mp3
 ### What's inside
 - `kit/sketch.js`, `kit/props.js`: a pencil toolkit and 35 accurate, reusable props (phone, charger, coin, padlock,
   calendar, laptop, eye...) that draw on stroke by stroke. Plus 5500 [Tabler icons](https://tabler.io/icons) offline.
-- `kit/host.js`, `kit/host_act.js`: a flat-vector puppet host with ~25 poses (point, shock, facepalm, wave, mindblown...)
-  that aims its arm and eyes at whatever you point it to. Colours, glasses and logo badge come from your `brand/brand.js`.
+- `kit/host.js`, `kit/host_act.js`: three flat-vector hosts (boy, girl, robot) sharing one rig with ~25 poses (point,
+  shock, facepalm, wave, mindblown...) that aim arm and eyes at whatever you point to. Type, colours, glasses and logo
+  badge come from your `brand/brand.js`; `python3 tools/host_sheet.py` previews them.
 - `kit/text_motion.js`: kinetic text (typewriter, glitch, dropping words, number roll, digit stack, pills, annotations).
 - `tools/`: frame-exact rendering with headless Chrome, word timings from your voiceover without any speech model,
   a dead-air checker, an icon search, a "stranger test" for props, and audio assembly with ducking.
-- `template/`: a working 10-second demo reel to copy for every new reel.
+- `template/`: a working 10-second demo reel to copy for every new reel: graph paper, step-dot progress, chip readout,
+  marker-highlighted headline, slide-up scene cuts. All colours from `brand/brand.js` → `theme`.
 - Offline fonts with Malayalam support (Baloo Chettan 2, Noto Sans Malayalam) + Poppins, Space Grotesk/Mono, Caveat.
 
 ### What you bring

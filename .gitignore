@@ -8,3 +8,4 @@ __pycache__/
 reels/*/vo.mp3
 reels/*/proptest/
 kit/proptest/
+kit/host_*.png
