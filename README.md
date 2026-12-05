@@ -23,7 +23,7 @@ fonts, tools) എല്ലാം ഇതിലുണ്ട്. **നിങ്ങ�
 | Logo (square PNG) | `brand/logo.png` |
 | Host character: `boy` / `girl` / `robot` + colours | `brand/brand.js` → `host` |
 | Reel colours (paper, accent, marker) | `brand/brand.js` → `theme` |
-| Sketch style: watercolor / pencil / ink / crayon / marker, അല്ലെങ്കിൽ സ്വന്തം | `brand/brand.js` → `sketch` (`python3 tools/sketch_styles.py` കാണിക്കും) |
+| Sketch style: watercolor / pencil / ink / crayon / marker / clean (pencil ഇല്ലാതെ), അല്ലെങ്കിൽ സ്വന്തം. Sketch തീരെ വേണ്ടെങ്കിൽ `ui` template | `brand/brand.js` → `sketch` (`python3 tools/sketch_styles.py` കാണിക്കും) |
 | Sound effects (നിങ്ങളുടെ licensed files) | `brand/sfx/` |
 | Voiceover (`vo.mp3`): സ്വന്തം ശബ്ദം അല്ലെങ്കിൽ ഏതെങ്കിലും TTS | ഓരോ reel folder-ലും |
 | Script | ഓരോ reel-ന്റെ `script.txt` |
@@ -69,8 +69,8 @@ tools/assemble.sh reels/2026-12-04-my-first-reel vo.mp3
   - `ui` (`template-ui/`, `kit/ui.js`): clean app UI on alternating light/dark scenes, word-by-word captions with a
     text-selection box on the key word, a receipt that prints as the story goes, cursor clicks, a countdown pill.
   - `sketch` (`template/`): graph paper, pencil props, step-dot progress, chip readout,
-    marker-highlighted headline, slide-up scene cuts. All colours from `brand/brand.js` → `theme`. Five line
-    styles (`watercolor`, `pencil`, `ink`, `crayon`, `marker`) or your own, in `brand/brand.js` → `sketch`;
+    marker-highlighted headline, slide-up scene cuts. All colours from `brand/brand.js` → `theme`. Six line
+    styles (`watercolor`, `pencil`, `ink`, `crayon`, `marker`, and `clean` with no pencil look) or your own, in `brand/brand.js` → `sketch`;
     `python3 tools/sketch_styles.py` shows them side by side.
 - Offline fonts with Malayalam support (Baloo Chettan 2, Noto Sans Malayalam) + Poppins, Space Grotesk/Mono, Caveat.
 

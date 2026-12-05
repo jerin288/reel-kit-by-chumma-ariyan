@@ -27,7 +27,8 @@ window.BRAND = {
     good: '#13a35b', flash: '#ece6ff', flash2: '#fff6c2',
   },
 
-  // how the sketch template draws: 'watercolor' (default), 'pencil', 'ink', 'crayon' or 'marker'.
+  // how the sketch template draws: 'watercolor' (default), 'pencil', 'ink', 'crayon', 'marker', or 'clean' (no pencil:
+  // flat vector lines, same layout).
   // Any key of kit/sketch.js SK_STYLES can be tuned here too, e.g. { style: 'pencil', rough: 4, grain: 0 }.
   // Your own look from a reference: style 'custom' + the keys. Preview them all: python3 tools/sketch_styles.py
   sketch: { style: 'watercolor' },

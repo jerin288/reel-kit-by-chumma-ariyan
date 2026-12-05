@@ -64,7 +64,9 @@ reels/<date-slug>/      one folder per reel: script.txt, reel.html, bed.py, fina
 ## Making a new reel
 1. `./setup.sh` once per machine/session. First reel for this user: check `brand/` and ask for the reference (above).
 2. `./new_reel.sh <slug> [sketch|ui]` copies `template/` or `template-ui/` to `reels/YYYY-MM-DD-<slug>/`. Pick the one
-   closer to the user's reference. Put the script in `script.txt`.
+   closer to the user's reference. If the user doesn't want a sketch / hand-drawn look ("sketch venda", clean, flat,
+   app-like), use `ui`; if they like the sketch template's layout but not the pencil lines, use `sketch` with
+   `BRAND.sketch.style = 'clean'`. Ask which when it is unclear. Put the script in `script.txt`.
 3. Ask for the voiceover MP3 (`vo.mp3`) first. The timeline comes from its pauses:
    `ffmpeg -hide_banner -i vo.mp3 -af "silencedetect=n=-35dB:d=0.2" -f null - 2>&1 | grep -oE "silence_(start|end): [0-9.]+"`
    Map chunks to script lines; scene cuts sit on pauses. Tell the user the mapping came from pauses and offer fixes.
@@ -118,16 +120,18 @@ reels/<date-slug>/      one folder per reel: script.txt, reel.html, bed.py, fina
 ## Sketch style
 - The user picks how the lines look in `brand/brand.js` -> `sketch.style`: `watercolor` (default: thin warm lines,
   watercolour washes, soft shadows), `pencil` (bolder wobbly lines, hatch fills), `ink` (clean dark lines, flat tints),
-  `crayon` (thick grainy strokes, crayon hatching), `marker` (thick lines, bold flat fills printed slightly off).
+  `crayon` (thick grainy strokes, crayon hatching), `marker` (thick lines, bold flat fills printed slightly off),
+  `clean` (no pencil at all: steady flat-vector lines, flat tints, no grain, Poppins notes; the same layout).
   Show them with `python3 tools/sketch_styles.py` and send `kit/sketch_styles/sheet.jpg` so the user can choose.
   One reel only: `window.SK_STYLE = 'crayon'` before `kit/sketch.js` loads.
 - The user's own look (their reference or their words): pick the nearest style, then tune its keys in `BRAND.sketch`
-  (rough, freq, boil, line, ink, fill, fillOp, offset, retrace, texture, grain, shadow, glow, light, bold; documented
+  (rough, freq, boil, line, ink, fill, fillOp, offset, retrace, texture, grain, shadow, glow, light, bold, font; documented
   at the top of `kit/sketch.js`), or `style: 'custom'` with every key. Render the sheet, compare with the reference,
   adjust, and show the 'yours' card. If no key gets there (chalk on a dark board, cut paper...), add a new entry to
   `SK_STYLES` and keep every filter / pattern id defined in `skDefs()`.
 - Every prop is drawn on with a pencil while the voice names it (`kit/sketch.js`); the stage sits inside
   `<g filter="url(#skRough)">` and `skStage(svg)` adds soft shadows and a glow behind the focus.
+- With `clean` there is no line boil at all, so the scene's own motion matters even more.
 - The calm line boil means motion must come from the scene: a floating camera sway, a ~10% push per scene, props that
   keep an idle motion. Plan it from the start.
 - The host stays a normal colour puppet, never under the sketch filter.

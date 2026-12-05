@@ -18,11 +18,13 @@ const SK_INK = '#3a3d52';
 //   texture grainy, broken stroke (crayon / chalk)  grain  paper grain strength (0-.3)
 //   shadow  soft prop shadow strength (0-.4)        glow   warm glow behind the focus     light  soft top-left light
 //   bold    flat, saturated fills in the accent colours instead of pale tints
+//   font    text class for skWrite notes: 'CV' (handwriting, default) or 'P6' (Poppins)
 const SK_STYLES = {
   watercolor: { rough: 3.2, freq: .028, boil: 4, line: .62, ink: '#2a2c40', fill: 'wash', fillOp: 1, retrace: true, texture: false, grain: .12, shadow: .3, glow: true, light: true },
   pencil:     { rough: 7, freq: .035, boil: 8, line: 1, ink: SK_INK, fill: 'hatch', fillOp: 1, retrace: false, texture: false, grain: .10, shadow: 0, glow: false, light: false },
   ink:        { rough: 1.4, freq: .02, boil: 3, line: 1, ink: '#111318', fill: 'flat', fillOp: 1, retrace: false, texture: false, grain: .04, shadow: .16, glow: false, light: false },
   crayon:     { rough: 6, freq: .05, boil: 6, line: 1.45, ink: '#34303f', fill: 'hatch', fillOp: .9, retrace: false, texture: true, grain: .2, shadow: 0, glow: false, light: true },
+  clean:      { rough: 0, freq: .02, boil: 0, line: 1, ink: '#1b2340', fill: 'flat', fillOp: 1, retrace: false, texture: false, grain: 0, shadow: .12, glow: false, light: false, font: 'P6' },   // flat vector, no pencil
   marker:     { rough: 2, freq: .03, boil: 4, line: 1.35, ink: '#16171f', fill: 'flat', fillOp: .92, offset: [7, 7], bold: true, retrace: false, texture: false, grain: .06, shadow: .2, glow: true, light: false },
 };
 const SK = (() => {
@@ -30,7 +32,7 @@ const SK = (() => {
   const name = w.SK_STYLE || (w.SK_CLASSIC ? 'pencil' : b.style) || 'watercolor';
   const base = SK_STYLES[name] || SK_STYLES.watercolor;
   const own = w.SK_STYLE ? {} : Object.fromEntries(Object.entries(b).filter(([k]) => k !== 'style'));
-  return Object.assign({ name: SK_STYLES[name] ? name : 'custom', offset: [0, 0], bold: false }, base, own);
+  return Object.assign({ name: SK_STYLES[name] ? name : 'custom', offset: [0, 0], bold: false, font: 'CV' }, base, own);
 })();
 const SK_PREMIUM = SK.name === 'watercolor';                      // kept for older reels that test it
 const SK_TINT = { 'url(#skC)': '#ffb7ad', 'url(#skY)': '#ffdf86', 'url(#skB)': '#b8ccf8', 'url(#skG)': '#a6dbb8', 'url(#skH)': '#dcd8e6' };
@@ -82,7 +84,7 @@ function pen(d, t0, dur, t, o = {}) {
 }
 const penClassic = (d, t0, dur, t, o = {}) => pen(d, t0, dur, t, o);
 // handwriting: graphemes appear one by one (Malayalam conjuncts stay whole)
-function skWrite(x, y, txt, t0, t, { fs = 48, cls = 'CV', col = SK.ink, anchor = 'start', cps = 20, max = 0 } = {}) {
+function skWrite(x, y, txt, t0, t, { fs = 48, cls = SK.font, col = SK.ink, anchor = 'start', cps = 20, max = 0 } = {}) {
   if (t < t0) return '';
   const g = [...skSeg.segment(txt)].map(s => s.segment), n = Math.min(g.length, Math.floor((t - t0) * cps) + 1);
   return `<text class="${cls}" x="${x}" y="${y}" font-size="${fs}" fill="${col}" text-anchor="${anchor}"${max ? ` data-max="${max}"` : ''}>${g.slice(0, n).join('').replace(/&/g, '&amp;').replace(/</g, '&lt;')}</text>`;
