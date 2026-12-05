@@ -10,6 +10,10 @@ Built for [@chumma.ariyan](https://instagram.com/chumma.ariyan). Free to use (MI
 own reels, or screenshots of a style you like) and builds your reel's look from it. The host is `boy`, `girl` or
 `robot` (`brand/brand.js` → `host.type`); see them with `python3 tools/host_sheet.py`.
 
+**Using it? Show it.** Give the repo a ⭐ (or fork it), tag [@chumma.ariyan](https://instagram.com/chumma.ariyan)
+and add `#chummareelkit` when you post a reel made with it. All optional, and it's the only way I can see who uses the
+kit: it sends nothing anywhere.
+
 ---
 
 ## മലയാളത്തിൽ
@@ -31,6 +35,10 @@ fonts, tools) എല്ലാം ഇതിലുണ്ട്. **നിങ്ങ�
 
 **Reference:** സ്വന്തം reels ഇട്ടാൽ അതേ look (layout അടക്കം). വേറൊരാളുടെ reel ഇട്ടാൽ അതിന്റെ style മാത്രം, നിങ്ങളുടെ
 brand-ൽ: അവരുടെ logo, പേര്, character എടുക്കില്ല. Reference ഇല്ലെങ്കിൽ template അതേപടി.
+
+**ഉപയോഗിക്കുന്നുണ്ടെങ്കിൽ അറിയിക്കണേ:** repo-ക്ക് ഒരു ⭐ തരൂ (അല്ലെങ്കിൽ fork ചെയ്യൂ). ഈ kit കൊണ്ട് ഉണ്ടാക്കിയ reel
+post ചെയ്യുമ്പോൾ @chumma.ariyan-നെ tag ചെയ്യൂ, `#chummareelkit` ചേർക്കൂ. നിർബന്ധമില്ല. Kit ഒരു data-യും എവിടേക്കും
+അയക്കില്ല, അതുകൊണ്ട് ആരൊക്കെ ഉപയോഗിക്കുന്നുണ്ടെന്ന് അറിയാൻ ഇത് മാത്രമാണ് വഴി.
 
 ### എങ്ങനെ തുടങ്ങാം
 1. ഈ repo **Fork** ചെയ്യുക (അല്ലെങ്കിൽ "Use this template").
@@ -99,5 +107,5 @@ follows `CLAUDE.md` (hook rules, storyboard, scenes, render, check, assemble).
 
 ## Licence
 MIT © chumma.ariyan. Fonts: SIL OFL 1.1 (`kit/fonts/README.md`). Icons: Tabler, MIT (`kit/icons/LICENSE.txt`).
-A credit to **@chumma.ariyan** in your bio or description is appreciated, not required. Claude Code will also
+A credit to **@chumma.ariyan** (and `#chummareelkit`) in your caption, bio or description is appreciated, not required. Claude Code will also
 jokingly ask once whether you follow [@chumma.ariyan](https://instagram.com/chumma.ariyan); your video comes either way.
