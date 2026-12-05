@@ -31,7 +31,7 @@ function uiSelect(x, y, w, fs, k = 1, col = UI.sel) {
 // ---------- caption that builds word by word: words already said turn grey, the newest is strong, *word* gets selected.
 // phrase = [t0, t1, [line1, line2]] (same format as PH). whole = true shows every word at once (the 0:00 hook).
 function uiCaption(phrase, t, { cx = 540, y = 420, fs = 64, lh = 1.3, dark = false, whole = false, maxW = 940 } = {}) {
-  const [a, b, lines] = phrase, all = lines.join(' ').split(' '), n = all.length;
+  const [a, b, raw] = phrase, lines = raw.map(l => l.replace(/\*[^*]+\*/g, m => m.replace(/ /g, '\u00a0'))), all = lines.join(' ').split(' '), n = all.length;   // *two words* = one key
   const per = Math.min(.3, (b - a - .3) / Math.max(1, n)), said = whole ? n : Math.floor((t - a) / per) + 1;
   const strong = dark ? UI.inkD : UI.ink, mute = dark ? UI.muteD : UI.mute;
   let out = '', bg = '', wi = 0;
