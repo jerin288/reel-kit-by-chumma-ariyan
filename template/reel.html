@@ -91,7 +91,7 @@ function header(idx,t){ // step dots joined by a line, the chapter name beside t
   return s;}
 // one line of text with *highlighted* words: a marker box sweeps in behind them. op(j) = word opacity, mk(j) = marker progress
 // the line shrinks to fit maxW
-function markLine(x,y,line,fs,anchor,op,mk,maxW=960){ const words=line.split(' ');
+function markLine(x,y,line,fs,anchor,op,mk,maxW=960){ const words=line.replace(/\*[^*]+\*/g,m=>m.replace(/ /g,'\u00a0')).split(' ');   // *two words* stay one highlight
   const parts=words.map(w=>{const m=w.match(/^\*(.+?)\*(.*)$/); return m?{t:m[1],rest:m[2],hi:true}:{t:w,rest:'',hi:false};});
   const widths=f=>parts.map(p=>textW(p.t+p.rest,'H6',f)), sum=(ws,f)=>ws.reduce((a,b)=>a+b,0)+f*.28*(ws.length-1);
   let ws=widths(fs), total=sum(ws,fs);
