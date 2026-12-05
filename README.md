@@ -28,6 +28,9 @@ fonts, tools) എല്ലാം ഇതിലുണ്ട്. **നിങ്ങ�
 | Script | ഓരോ reel-ന്റെ `script.txt` |
 | Reference (നിങ്ങൾക്ക് വേണ്ട style-ന്റെ reels / screenshots) | Claude Code ചോദിക്കും; `brand/reference/`-ൽ ഇടാം |
 
+**Reference:** സ്വന്തം reels ഇട്ടാൽ അതേ look (layout അടക്കം). വേറൊരാളുടെ reel ഇട്ടാൽ അതിന്റെ style മാത്രം, നിങ്ങളുടെ
+brand-ൽ: അവരുടെ logo, പേര്, character എടുക്കില്ല. Reference ഇല്ലെങ്കിൽ template അതേപടി.
+
 ### എങ്ങനെ തുടങ്ങാം
 1. ഈ repo **Fork** ചെയ്യുക (അല്ലെങ്കിൽ "Use this template").
 2. `brand/brand.js`-ൽ നിങ്ങളുടെ handle, colours ഇടുക; `brand/logo.png` മാറ്റുക.
