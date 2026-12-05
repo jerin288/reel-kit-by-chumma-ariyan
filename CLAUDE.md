@@ -9,7 +9,8 @@ Talk to the user in the language they write in.
 ## Everything personal is in `brand/` (the user provides it)
 The kit ships no channel identity. Before the first reel, check `brand/` with the user:
 - `brand/brand.js`: channel name, `handle`, follower-goal numbers (`follow`), the host (`host.type` = boy / girl / robot,
-  colours, glasses, logo badge; preview with `python3 tools/host_sheet.py`), reel colours (`theme`), and the voice tool (`voice`). If it still holds the example values (`@yourchannel`), ask for theirs.
+  colours, glasses, logo badge; preview with `python3 tools/host_sheet.py`), reel colours (`theme`), the sketch style
+  (`sketch.style`, see Sketch style below) and the voice tool (`voice`). If it still holds the example values (`@yourchannel`), ask for theirs.
 - `brand/logo.png`: their logo (square). The example is a placeholder face.
 - `brand/sfx/`: their own sound effects (any .flac/.wav/.mp3/.ogg/.m4a, found by file name). The kit ships none,
   because sound packs carry licences. `template/bed.py` synthesizes its music and hits, so a reel works without them.
@@ -19,8 +20,8 @@ The kit ships no channel identity. Before the first reel, check `brand/` with th
 - A reference for the look: the kit ships no style to copy. Before the first reel (and whenever the user wants a new
   look), ask for 1-3 references: their own earlier reels, or screenshots / a video of a style they like. Keep them in
   `brand/reference/` (they stay local unless the user commits them). Read them, then say in a few lines what you will
-  take (palette, paper, headline treatment, topbar, transitions, pace) and adapt `BRAND.theme` and the template's
-  paper(), header(), headline() and stage() to it. Ask whose reels the references are.
+  take (palette, paper, line style, headline treatment, topbar, transitions, pace) and adapt `BRAND.theme`,
+  `BRAND.sketch` and the template's paper(), header(), headline() and stage() to it. Ask whose reels the references are.
   Their own reels: match them as closely as they like, layout and all; it is their own look.
   Another creator's reel: match the style closely (colours, type, caption treatment, props, transitions, pace), but
   never copy that creator's identity: logo, channel name, watermark, characters or mascot, or their frames as is.
@@ -50,6 +51,7 @@ kit/ui.js               UI toolkit for template-ui: uiCaption (word-by-word + se
                         uiReceipt (prints line by line), uiCursorPath, uiToggle, uiTimer (countdown pill), uiBg
 tools/render.py         stills / per-scene MP4s
 tools/host_sheet.py     kit/host_<type>.png: each host in 10 poses with the brand colours
+tools/sketch_styles.py  kit/sketch_styles/sheet.jpg: the same scene in every sketch style + the user's BRAND.sketch
 tools/words.py          word timings from vo.mp3 + vo.txt (no speech model): words.js, word_index.txt
 tools/icons.py          Tabler icon search/show/update
 tools/props.py          stranger test: renders each prop alone (anonymous p01.png...) for a fresh subagent to name
@@ -114,6 +116,16 @@ reels/<date-slug>/      one folder per reel: script.txt, reel.html, bed.py, fina
 - No zoom-out or calm build-up in the first 10 s; the focus stays big and changes every ~0.5 s.
 
 ## Sketch style
+- The user picks how the lines look in `brand/brand.js` -> `sketch.style`: `watercolor` (default: thin warm lines,
+  watercolour washes, soft shadows), `pencil` (bolder wobbly lines, hatch fills), `ink` (clean dark lines, flat tints),
+  `crayon` (thick grainy strokes, crayon hatching), `marker` (thick lines, bold flat fills printed slightly off).
+  Show them with `python3 tools/sketch_styles.py` and send `kit/sketch_styles/sheet.jpg` so the user can choose.
+  One reel only: `window.SK_STYLE = 'crayon'` before `kit/sketch.js` loads.
+- The user's own look (their reference or their words): pick the nearest style, then tune its keys in `BRAND.sketch`
+  (rough, freq, boil, line, ink, fill, fillOp, offset, retrace, texture, grain, shadow, glow, light, bold; documented
+  at the top of `kit/sketch.js`), or `style: 'custom'` with every key. Render the sheet, compare with the reference,
+  adjust, and show the 'yours' card. If no key gets there (chalk on a dark board, cut paper...), add a new entry to
+  `SK_STYLES` and keep every filter / pattern id defined in `skDefs()`.
 - Every prop is drawn on with a pencil while the voice names it (`kit/sketch.js`); the stage sits inside
   `<g filter="url(#skRough)">` and `skStage(svg)` adds soft shadows and a glow behind the focus.
 - The calm line boil means motion must come from the scene: a floating camera sway, a ~10% push per scene, props that

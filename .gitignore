@@ -11,3 +11,4 @@ kit/proptest/
 kit/host_*.png
 brand/reference/*
 !brand/reference/README.md
+kit/sketch_styles/
