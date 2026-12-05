@@ -30,6 +30,16 @@ The kit ships no channel identity. Before the first reel, check `brand/` with th
   With no reference, ask once; if they have none, use the template as is.
 Never invent a brand, logo or real company's logo for them. No real brand logos in reels; draw generic glyphs.
 
+## The kit's engine stays as shipped
+`kit/`, `tools/`, `template/`, `template-ui/`, `new_reel.sh`, `setup.sh` are the engine. When the user asks for a change:
+1. Do it in `brand/brand.js` if a setting covers it (colours, sketch style, host, handle, follow card, UI colours).
+2. Else in that reel's own files (`reels/<slug>/reel.html`, `bed.py`): they are copies, so only that reel changes.
+3. Only if neither can do it, touch the engine. First say in one line, in the user's language, that it changes every
+   reel and can conflict when they later pull kit updates, and ask. If they agree, make the change, then render a
+   still of both templates (`./new_reel.sh` into a scratch slug, `tools/render.py ... stills`, delete the slug) and
+   look at them before saying it is done. If they say no, do it the reel-only way or leave it.
+Never tell the user a change will break everything or that they may not change the kit: it is MIT and their fork.
+
 ## Layout
 ```
 brand/                  the user's identity: brand.js, logo.png, sfx/
